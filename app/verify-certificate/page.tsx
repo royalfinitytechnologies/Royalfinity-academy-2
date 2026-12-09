@@ -117,7 +117,7 @@ function VerifyContent() {
           onChange={e => setCode(e.target.value.toUpperCase())}
           required
           maxLength={12}
-          placeholder="Enter Certificate Code (e.g. RAKQMT)"
+          placeholder="Enter Certificate Code"
           className="flex-1 px-5 py-4 bg-[#131317] border border-white/10 hover:border-white/20 focus:border-amber-500 focus:outline-none rounded-2xl text-sm font-bold tracking-[0.25em] uppercase placeholder:tracking-normal placeholder:normal-case placeholder:font-medium placeholder-white/25 transition-all"
         />
         <button
