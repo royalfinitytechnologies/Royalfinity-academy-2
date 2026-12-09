@@ -13,8 +13,8 @@ interface CertificateRecord {
   issueDate?: string;
 }
 
-// ✏️ Har student ka record yahan add karo.
-// Image ka path automatically /certificates/<CODE>.png hoga
+// ✏️ Add each student's record here.
+// The image path is generated automatically as /certificates/<CODE>.png
 // Example: code 'RAKQMT' -> public/certificates/RAKQMT.png
 const CERTIFICATES: CertificateRecord[] = [
   { code: 'RAKQMT', name: 'Ankit Gupta', course: 'Performance Marketing', duration: '1 Month', issueDate: '2026-12-09' },
@@ -39,7 +39,7 @@ function VerifyContent() {
     setSearched(true);
   };
 
-  // Auto-verify jab link/QR se aaye: /verify-certificate?code=RAKQMT
+  // Auto-verify when opened from a link/QR: /verify-certificate?code=RAKQMT
   useEffect(() => {
     const qp = searchParams.get('code');
     if (qp) {
@@ -72,7 +72,7 @@ function VerifyContent() {
     runVerify(code);
   };
 
-  // Lenis smooth-scroll ko naya page height batao (result dynamically aata hai)
+  // Tell Lenis smooth-scroll about the new page height (result renders dynamically)
   const refreshScroll = () => {
     (window as unknown as { lenis?: { resize: () => void } }).lenis?.resize();
   };
@@ -113,7 +113,7 @@ function VerifyContent() {
           Verify Your <span className="text-sunset-gradient">Certificate</span>
         </h1>
         <p className="gsap-verify-title text-sm text-white/60 max-w-xl mx-auto leading-relaxed font-medium">
-          Apne certificate par likha hua Certificate Code yahan daalo (ya certificate ka QR scan karo) aur authenticity verify karke certificate download karo.
+          Enter the Certificate Code printed on your certificate (or scan the QR code on it) to verify its authenticity and download your certificate.
         </p>
       </div>
 
@@ -150,7 +150,7 @@ function VerifyContent() {
                 </div>
                 <div>
                   <h2 className="text-lg font-black uppercase tracking-wide text-emerald-400">Certificate Verified</h2>
-                  <p className="text-xs text-white/50 font-semibold">Ye certificate Royalfinity Academy dwara issue kiya gaya hai.</p>
+                  <p className="text-xs text-white/50 font-semibold">This certificate was issued by Royalfinity Academy.</p>
                 </div>
               </div>
 
@@ -199,7 +199,7 @@ function VerifyContent() {
               </div>
               <h2 className="text-lg font-black uppercase tracking-wide text-rose-400 mb-2">Certificate Not Found</h2>
               <p className="text-xs text-white/50 font-semibold leading-relaxed max-w-md mx-auto mb-6">
-                Ye code hamare records mein nahi mila. Code dobara check karo ya help ke liye contact karo.
+                We couldn&apos;t find this code in our records. Please check the code and try again, or contact us for help.
               </p>
               <a
                 href="https://wa.me/919211816999?text=Hello%20Royalfinity%20Academy%2C%20I%20need%20help%20verifying%20my%20certificate."
