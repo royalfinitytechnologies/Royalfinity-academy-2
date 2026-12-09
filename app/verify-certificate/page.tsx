@@ -18,9 +18,7 @@ interface CertificateRecord {
 // Example: code 'RAKQMT' -> public/certificates/RAKQMT.png
 const CERTIFICATES: CertificateRecord[] = [
   { code: 'RAKQMT', name: 'Ankit Gupta', course: 'Performance Marketing', duration: '1 Month', issueDate: '2026-12-09' },
-  { code: 'RAZPLW', name: 'Priya Verma', course: 'MERN Stack Development', duration: '20 Weeks', issueDate: '2026-07-15' },
-  { code: 'RAHVNC', name: 'Rahul Sharma', course: 'PHP Full Stack Development', duration: '16 Weeks', issueDate: '2026-06-30' },
-  { code: 'RAYSGT', name: 'Neha Gupta', course: 'Digital Marketing', duration: '12 Weeks', issueDate: '2026-09-05' },
+  { code: 'RAVKPX', name: 'Sumit Sharma', course: 'Performance Marketing ', duration: '1 Month', issueDate: '2026-12-09' },
 ];
 
 // Bump this number (2 -> 3 -> 4...) whenever you replace certificate images,
