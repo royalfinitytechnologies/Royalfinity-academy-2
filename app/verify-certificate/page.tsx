@@ -17,7 +17,7 @@ interface CertificateRecord {
 // Image ka path automatically /certificates/<CODE>.png hoga
 // Example: code 'RAKQMT' -> public/certificates/RAKQMT.png
 const CERTIFICATES: CertificateRecord[] = [
-  { code: 'RAKQMT', name: 'Ankit Gupta', course: 'Performance Marketing', duration: '12 Weeks', issueDate: '2026-12-09' },
+  { code: 'RAKQMT', name: 'Ankit Gupta', course: 'Performance Marketing', duration: '1 Month', issueDate: '2026-12-09' },
   { code: 'RAZPLW', name: 'Priya Verma', course: 'MERN Stack Development', duration: '20 Weeks', issueDate: '2026-07-15' },
   { code: 'RAHVNC', name: 'Rahul Sharma', course: 'PHP Full Stack Development', duration: '16 Weeks', issueDate: '2026-06-30' },
   { code: 'RAYSGT', name: 'Neha Gupta', course: 'Digital Marketing', duration: '12 Weeks', issueDate: '2026-09-05' },
@@ -72,6 +72,17 @@ function VerifyContent() {
     runVerify(code);
   };
 
+  // Lenis smooth-scroll ko naya page height batao (result dynamically aata hai)
+  const refreshScroll = () => {
+    (window as unknown as { lenis?: { resize: () => void } }).lenis?.resize();
+  };
+
+  useEffect(() => {
+    refreshScroll();
+    const t = setTimeout(refreshScroll, 300);
+    return () => clearTimeout(t);
+  }, [result, searched]);
+
   const imgUrl = result ? `/certificates/${result.code}.png` : '';
 
   const details = result
@@ -117,7 +128,7 @@ function VerifyContent() {
           onChange={e => setCode(e.target.value.toUpperCase())}
           required
           maxLength={12}
-          placeholder="Enter Certificate Code"
+          placeholder="Enter Certificate Code (e.g. RAKQMT)"
           className="flex-1 px-5 py-4 bg-[#131317] border border-white/10 hover:border-white/20 focus:border-amber-500 focus:outline-none rounded-2xl text-sm font-bold tracking-[0.25em] uppercase placeholder:tracking-normal placeholder:normal-case placeholder:font-medium placeholder-white/25 transition-all"
         />
         <button
@@ -158,6 +169,7 @@ function VerifyContent() {
                 <img
                   src={imgUrl}
                   alt={`Certificate of ${result.name}`}
+                  onLoad={refreshScroll}
                   className="w-full h-auto block"
                 />
               </div>
