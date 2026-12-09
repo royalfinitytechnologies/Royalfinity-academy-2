@@ -23,6 +23,10 @@ const CERTIFICATES: CertificateRecord[] = [
   { code: 'RAYSGT', name: 'Neha Gupta', course: 'Digital Marketing', duration: '12 Weeks', issueDate: '2026-09-05' },
 ];
 
+// Bump this number (2 -> 3 -> 4...) whenever you replace certificate images,
+// so browsers/CDN stop showing the old cached image.
+const CERT_VERSION = '2';
+
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -83,7 +87,7 @@ function VerifyContent() {
     return () => clearTimeout(t);
   }, [result, searched]);
 
-  const imgUrl = result ? `/certificates/${result.code}.png` : '';
+  const imgUrl = result ? `/certificates/${result.code}.png?v=${CERT_VERSION}` : '';
 
   const details = result
     ? [
@@ -128,7 +132,7 @@ function VerifyContent() {
           onChange={e => setCode(e.target.value.toUpperCase())}
           required
           maxLength={12}
-          placeholder="Enter Certificate Code"
+          placeholder="Enter Certificate Code (e.g. RAKQMT)"
           className="flex-1 px-5 py-4 bg-[#131317] border border-white/10 hover:border-white/20 focus:border-amber-500 focus:outline-none rounded-2xl text-sm font-bold tracking-[0.25em] uppercase placeholder:tracking-normal placeholder:normal-case placeholder:font-medium placeholder-white/25 transition-all"
         />
         <button
