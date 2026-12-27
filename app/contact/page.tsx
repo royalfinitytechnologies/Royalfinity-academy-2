@@ -183,29 +183,45 @@ export default function Contact() {
               </h2>
 
               {/* Address */}
-              <a 
-                href="href="https://www.google.com/maps/search/?api=1&query=Royalfinity+Academy+Faridabad""
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-info-card p-6 rounded-3xl border border-white/5 bg-white/[0.01] flex gap-4 hover:border-white/10 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden cursor-pointer block"
-                onMouseMove={handleCardMouseMove}
-                onMouseLeave={handleCardMouseLeave}
-              >
-                <div className="ambient-glow absolute pointer-events-none w-32 h-32 -ml-16 -mt-16 bg-amber-500/5 rounded-full blur-xl opacity-0 transition-opacity duration-300 -z-10"></div>
-                <span className="text-3xl shrink-0">📍</span>
-                <div>
-                  <h3 className="font-extrabold text-white text-xs uppercase tracking-wider mb-2">Campus Address</h3>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-semibold">
-                    1J/49, NIT-1, Faridabad, Haryana, 121001
-                  </p>
-                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-semibold">
-                    Cabin-14.8, D-186, 1st floor, Okhla Phase-1, New Delhi-110020
-                  </p>
-                  <p className="text-[10px] text-amber-500 font-extrabold uppercase tracking-widest mt-3">
-                    10:00 AM - 7:00 PM • Monday - Saturday
-                  </p>
-                </div>
-              </a>
+             {/* Address */}
+{[
+  {
+    label: 'Faridabad Campus',
+    address: '1J/49, NIT-1, Faridabad, Haryana, 121001',
+    query: 'Royalfinity Academy, 1J/49, NIT-1, Faridabad, Haryana 121001',
+    badge: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+  },
+  {
+    label: 'Delhi Campus',
+    address: 'Cabin-14.8, D-186, 1st floor, Okhla Phase-1, New Delhi-110020',
+    query: 'Royalfinity Academy, D-186, Okhla Phase-1, New Delhi 110020',
+    badge: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+  },
+].map((campus) => (
+  <a
+    key={campus.label}
+    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(campus.query)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="contact-info-card p-6 rounded-3xl border border-white/5 bg-white/[0.01] flex gap-4 hover:border-white/10 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden cursor-pointer"
+    onMouseMove={handleCardMouseMove}
+    onMouseLeave={handleCardMouseLeave}
+  >
+    <div className="ambient-glow absolute pointer-events-none w-32 h-32 -ml-16 -mt-16 bg-amber-500/5 rounded-full blur-xl opacity-0 transition-opacity duration-300 -z-10"></div>
+    <span className="text-3xl shrink-0">📍</span>
+    <div>
+      <span className={`inline-block px-3 py-1 mb-3 rounded-full border text-[10px] font-black uppercase tracking-widest ${campus.badge}`}>
+        {campus.label}
+      </span>
+      <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-semibold">
+        {campus.address}
+      </p>
+      <p className="text-[10px] text-amber-500 font-extrabold uppercase tracking-widest mt-3">
+        10:00 AM - 7:00 PM • Monday - Saturday
+      </p>
+    </div>
+  </a>
+))}
 
               {/* Dial Links */}
               <div 
