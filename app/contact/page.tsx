@@ -198,6 +198,9 @@ export default function Contact() {
                   <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-semibold">
                     1J/49, NIT-1, Faridabad, Haryana, 121001
                   </p>
+                  <p className="text-xs sm:text-sm text-white/50 leading-relaxed font-semibold">
+                    Cabin-14.8, D-186, 1st floor, Okhla Phase-1, New Delhi-110020
+                  </p>
                   <p className="text-[10px] text-amber-500 font-extrabold uppercase tracking-widest mt-3">
                     10:00 AM - 7:00 PM • Monday - Saturday
                   </p>
@@ -401,6 +404,8 @@ export default function Contact() {
             <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_80px_rgba(5,5,7,1)] z-10"></div>
           </div>
         </section>
+
+        
 
       </div>
     </div>
