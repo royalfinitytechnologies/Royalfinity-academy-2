@@ -184,7 +184,7 @@ export default function Contact() {
 
               {/* Address */}
               <a 
-                href="https://www.google.com/maps/search/?api=1&query=Royalfinity+Technologies+Faridabad"
+                href="href="https://www.google.com/maps/search/?api=1&query=Royalfinity+Academy+Faridabad""
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact-info-card p-6 rounded-3xl border border-white/5 bg-white/[0.01] flex gap-4 hover:border-white/10 hover:bg-white/[0.02] transition-all duration-300 relative overflow-hidden cursor-pointer block"
@@ -380,31 +380,45 @@ export default function Contact() {
         </section>
 
         {/* Live Location Map Section */}
-        <section className="w-full bg-[#050507] border-t border-white/5 relative">
-          <div className="w-full h-[350px] sm:h-[450px] lg:h-[500px] relative overflow-hidden flex items-center justify-center">
-            
-            {/* Floating Tag Overlay */}
-            <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-              <div className="px-5 py-2.5 bg-[#0A0A0C]/80 backdrop-blur-md border border-white/10 text-white text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Campus Live Location</span>
-              </div>
-            </div>
-
-            {/* Google Map iFrame with Dark Mode Filters */}
-            <iframe 
-              src="https://www.google.com/maps?q=Royalfinity%20Technologies%20Faridabad&output=embed" 
-              className="absolute inset-0 w-full h-full border-0 invert hue-rotate-180 contrast-[1.1] opacity-70" 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Royalfinity Academy Location"
-            ></iframe>
-
-            {/* Elegant Inner Shadow Vignette */}
-            <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_80px_rgba(5,5,7,1)] z-10"></div>
+<section className="w-full bg-[#050507] border-t border-white/5 relative">
+  <div className="grid grid-cols-1 lg:grid-cols-2">
+    {[
+      {
+        label: 'Faridabad Campus',
+        query: 'Royalfinity Academy, 1J/49, NIT-1, Faridabad, Haryana 121001',
+      },
+      {
+        label: 'Delhi Campus',
+        query: 'Royalfinity Academy, D-186, Okhla Phase-1, New Delhi 110020',
+      },
+    ].map((location) => (
+      <div
+        key={location.label}
+        className="w-full h-[350px] sm:h-[450px] lg:h-[500px] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10 last:border-0"
+      >
+        {/* Floating Tag Overlay */}
+        <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+          <div className="px-5 py-2.5 bg-[#0A0A0C]/80 backdrop-blur-md border border-white/10 text-white text-[10px] sm:text-xs font-black uppercase tracking-widest rounded-2xl shadow-2xl flex items-center gap-2.5 whitespace-nowrap">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>{location.label}</span>
           </div>
-        </section>
+        </div>
 
+        {/* Google Map iFrame with Dark Mode Filters */}
+        <iframe
+          src={`https://www.google.com/maps?q=${encodeURIComponent(location.query)}&output=embed`}
+          className="absolute inset-0 w-full h-full border-0 invert hue-rotate-180 contrast-[1.1] opacity-70"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title={`Royalfinity Academy ${location.label}`}
+        ></iframe>
+
+        {/* Elegant Inner Shadow Vignette */}
+        <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_80px_rgba(5,5,7,1)] z-10"></div>
+      </div>
+    ))}
+  </div>
+</section>
         
 
       </div>
