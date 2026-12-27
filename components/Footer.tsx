@@ -102,6 +102,17 @@ export default function Footer() {
                   1J/49, Ground Floor, NIT-1, Faridabad, Haryana, 121001
                 </span>
               </a>
+               <a 
+                href="https://www.google.com/maps/search/?api=1&query=Royalfinity+Academy+Delhi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 text-sm text-gray-400 hover:text-white transition-colors duration-300"
+              >
+                <span className="text-sm">📍</span>
+                <span className="leading-relaxed font-semibold">
+                  Cabin-14.8, D-186, 1st floor, Okhla Phase-1, New Delhi-110020
+                </span>
+              </a>
               <a href="tel:+919211816999" className="flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors duration-300">
                 <span className="text-sm">📞</span>
                 <span>+91 92118 16999</span>
