@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import "./globals.css";
@@ -102,9 +101,7 @@ export default function RootLayout({
         <SmoothScroll>
           <Header />
           <ScrollIndicator />
-          <main className="flex-grow overflow-x-hidden w-full">
-            {children}
-          </main>
+          <main className="flex-grow overflow-x-hidden w-full">{children}</main>
           <Footer />
         </SmoothScroll>
       </body>
