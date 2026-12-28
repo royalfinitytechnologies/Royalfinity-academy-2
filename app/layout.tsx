@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import "./globals.css";
@@ -19,10 +20,71 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Royalfinity Academy | Learn Skills. Use Premium Tools. Build Your Future.",
-  description: "Royalfinity Academy gives you real-world experience with free access to all paid tools — in an office-like environment where ambition is the dress code. Master MERN, PHP, and Marketing.",
-    icons: {
+  metadataBase: new URL("https://royalfinityacademy.com"),
+
+  title: {
+    default:
+      "Royalfinity Academy | Digital Marketing Institute in Delhi NCR",
+    template: "%s | Royalfinity Academy",
+  },
+
+  description:
+    "Learn digital marketing, performance marketing, SEO, Google Ads, Meta Ads and web development at Royalfinity Academy. Explore practical, career-focused training in Faridabad and South Delhi.",
+
+  applicationName: "Royalfinity Academy",
+
+  keywords: [
+    "Royalfinity Academy",
+    "Digital Marketing Institute",
+    "Digital Marketing Institute in South Delhi",
+    "Digital Marketing Institute in Faridabad",
+    "Digital Marketing Course",
+    "Performance Marketing Course",
+    "SEO Training",
+    "Google Ads Training",
+    "Meta Ads Training",
+    "Web Development Course",
+    "MERN Stack Course",
+    "PHP Full Stack Course",
+  ],
+
+  authors: [{ name: "Royalfinity Academy" }],
+  creator: "Royalfinity Academy",
+  publisher: "Royalfinity Academy",
+
+  icons: {
     icon: "/fav.ico",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://royalfinityacademy.com/",
+    siteName: "Royalfinity Academy",
+    title:
+      "Royalfinity Academy | Digital Marketing & Web Development Institute",
+    description:
+      "Explore practical training in digital marketing, performance marketing, SEO, paid advertising and web development at Royalfinity Academy.",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Royalfinity Academy | Digital Marketing & Web Development Institute",
+    description:
+      "Learn digital marketing, performance marketing, SEO, paid ads and web development with Royalfinity Academy.",
   },
 };
 
@@ -40,7 +102,9 @@ export default function RootLayout({
         <SmoothScroll>
           <Header />
           <ScrollIndicator />
-          <main className="flex-grow overflow-x-hidden w-full">{children}</main>
+          <main className="flex-grow overflow-x-hidden w-full">
+            {children}
+          </main>
           <Footer />
         </SmoothScroll>
       </body>
