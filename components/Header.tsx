@@ -10,6 +10,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [centersOpen, setCentersOpen] = useState(false);
+  const centersRef = useRef<HTMLDivElement>(null);
 
   // Nav Links
   const navigation = [
@@ -19,8 +21,14 @@ export default function Header() {
     { name: 'Why Us', href: '/why-us' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Faridabad', href: '/digital-marketing-institute-faridabad' },
-    { name: 'South Delhi', href: '/digital-marketing-institute-south-delhi' },
+    {
+      name: 'Centers',
+      href: '#',
+      children: [
+        { name: 'Faridabad', href: '/digital-marketing-institute-faridabad' },
+        { name: 'South Delhi', href: '/digital-marketing-institute-south-delhi' },
+      ],
+    },
   ];
 
   // Course Items inside Dropdown
@@ -85,6 +93,9 @@ export default function Header() {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setDropdownOpen(false);
+      }
+      if (centersRef.current && !centersRef.current.contains(event.target as Node)) {
+        setCentersOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -157,6 +168,61 @@ export default function Header() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
             {navigation.map((item) => {
+              if (item.children) {
+                const isCenterActive = item.children.some((c) => c.href === pathname);
+                return (
+                  <div
+                    key={item.name}
+                    className="relative"
+                    ref={centersRef}
+                    onMouseEnter={() => setCentersOpen(true)}
+                    onMouseLeave={() => setCentersOpen(false)}
+                  >
+                    <button
+                      onClick={() => setCentersOpen(true)}
+                      aria-expanded={centersOpen}
+                      className={`flex items-center gap-1.5 text-xs xl:text-sm font-semibold uppercase tracking-wider transition-colors duration-300 py-2 cursor-pointer ${
+                        isCenterActive ? 'text-amber-500' : 'text-gray-300 hover:text-white'
+                      }`}
+                    >
+                      {item.name}
+                      <svg
+                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                          centersOpen ? 'rotate-180 text-amber-500' : 'text-gray-400'
+                        }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+
+                    {/* Centers Dropdown */}
+                    <div
+                      className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 w-52 transition-all duration-300 ${
+                        centersOpen ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-2'
+                      }`}
+                    >
+                      <div className="flex flex-col rounded-2xl border border-white/5 bg-[#0D0D11]/95 backdrop-blur-xl p-2 shadow-2xl">
+                        {item.children.map((center) => (
+                          <Link
+                            key={center.href}
+                            href={center.href}
+                            onClick={() => setCentersOpen(false)}
+                            className={`rounded-xl px-4 py-3 text-xs font-bold uppercase tracking-wider hover:bg-white/5 hover:text-amber-500 transition-colors ${
+                              pathname === center.href ? 'text-amber-500' : 'text-gray-200'
+                            }`}
+                          >
+                            {center.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               if (item.hasDropdown) {
                 return (
                   <div
@@ -320,6 +386,30 @@ export default function Header() {
       >
         <div className="px-6 py-8 flex flex-col gap-6">
           {navigation.map((item) => {
+            if (item.children) {
+              return (
+                <div key={item.name} className="flex flex-col gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    {item.name}
+                  </span>
+                  <div className="pl-4 flex flex-col gap-4 border-l border-white/10">
+                    {item.children.map((center) => (
+                      <Link
+                        key={center.href}
+                        href={center.href}
+                        className={`text-sm font-bold ${
+                          pathname === center.href ? 'text-amber-500' : 'text-gray-300'
+                        }`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {center.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
             if (item.hasDropdown) {
               return (
                 <div key={item.name} className="flex flex-col gap-2">
