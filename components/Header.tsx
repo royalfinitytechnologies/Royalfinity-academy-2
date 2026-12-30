@@ -19,6 +19,8 @@ export default function Header() {
     { name: 'Why Us', href: '/why-us' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
+    { name: 'Faridabad', href: '/digital-marketing-institute-faridabad' },
+    { name: 'South Delhi', href: '/digital-marketing-institute-south-delhi' },
   ];
 
   // Course Items inside Dropdown
@@ -132,7 +134,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
             {navigation.map((item) => {
               if (item.hasDropdown) {
                 return (
@@ -145,7 +147,7 @@ export default function Header() {
                   >
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className={`flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider transition-colors duration-300 py-2 cursor-pointer ${
+                      className={`flex items-center gap-1.5 text-xs xl:text-sm font-semibold uppercase tracking-wider transition-colors duration-300 py-2 cursor-pointer ${
                         pathname.startsWith('/courses')
                           ? 'text-amber-500'
                           : 'text-gray-300 hover:text-white'
@@ -237,7 +239,7 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`relative text-sm font-semibold uppercase tracking-wider transition-colors duration-300 py-2 ${
+                  className={`relative whitespace-nowrap text-xs xl:text-sm font-semibold uppercase tracking-wider transition-colors duration-300 py-2 ${
                     isActive ? 'text-amber-500' : 'text-gray-300 hover:text-white'
                   }`}
                 >
