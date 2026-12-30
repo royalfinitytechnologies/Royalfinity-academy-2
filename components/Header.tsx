@@ -57,14 +57,14 @@ export default function Header() {
       color: 'hover:text-rose-500',
       img: '/images/performance_marketing.png'
     },
-   {
-  slug: 'summer-camp',
-  title: 'Summer Tech & Creative Camp',
-  badge: '☀️ AI • Coding • Creativity',
-  desc: 'An exciting hands-on summer program where students learn coding, AI tools, web design, video editing, digital marketing, and creative tech skills through real-world projects, fun activities, and interactive workshops.',
-  color: 'hover:text-yellow-400',
-  img: '/images/summer camp.png'
-}
+    {
+      slug: 'summer-camp',
+      title: 'Summer Tech & Creative Camp',
+      badge: '☀️ AI • Coding • Creativity',
+      desc: 'An exciting hands-on summer program where students learn coding, AI tools, web design, video editing, digital marketing, and creative tech skills through real-world projects, fun activities, and interactive workshops.',
+      color: 'hover:text-yellow-400',
+      img: '/images/summer camp.png'
+    }
   ];
 
   // Track scrolling to apply glass backgrounds
@@ -108,11 +108,32 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-[100000] transition-all duration-500 ${
         scrolled
-          ? 'bg-[#0A0A0C]/80 backdrop-blur-xl py-4 shadow-2xl'
-          : 'bg-transparent py-6'
+          ? 'bg-[#0A0A0C]/80 backdrop-blur-xl shadow-2xl'
+          : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Announcement Sub-header */}
+      <Link
+        href="/digital-marketing-institute-south-delhi"
+        onClick={() => setMobileMenuOpen(false)}
+        className="group flex h-9 items-center justify-center gap-2 px-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-yellow-600 text-black"
+      >
+        <span className="shrink-0 rounded-full bg-black px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-400 animate-pulse">
+          New Launch
+        </span>
+        <span className="truncate text-[11px] sm:text-xs font-bold uppercase tracking-wide">
+          <span className="hidden sm:inline">Digital Marketing Institute Now in </span>
+          <span className="sm:hidden">DM Institute, </span>
+          South Delhi • Admissions Open
+        </span>
+        <span className="shrink-0 font-black group-hover:translate-x-1 transition-transform">→</span>
+      </Link>
+
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-500 ${
+          scrolled ? 'py-4' : 'py-6'
+        }`}
+      >
         <div className="flex items-center justify-between">
           {/* Logo Branding */}
           <Link href="/" className="group flex items-center gap-2.5">
@@ -293,8 +314,8 @@ export default function Header() {
 
       {/* Mobile Drawer Panel */}
       <div
-        className={`fixed inset-x-0 top-[76px] h-[calc(100vh-76px)] bottom-0 overflow-y-auto bg-[#0A0A0C]/98 backdrop-blur-2xl transition-all duration-500 ease-in-out lg:hidden ${
-          mobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+        className={`absolute inset-x-0 top-full h-[100dvh] pb-40 overflow-y-auto bg-[#0A0A0C]/98 backdrop-blur-2xl transition-all duration-500 ease-in-out lg:hidden ${
+          mobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0 pointer-events-none'
         }`}
       >
         <div className="px-6 py-8 flex flex-col gap-6">
@@ -314,8 +335,8 @@ export default function Header() {
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <div className="relative w-14 h-10 rounded-md overflow-hidden shrink-0 border border-white/10 group-hover/mob:border-amber-500/50 transition-colors">
-                           <img src={course.img} alt={course.title} className="w-full h-full object-cover group-hover/mob:scale-110 transition-transform duration-500" />
-                           <div className="absolute inset-0 bg-black/20 group-hover/mob:bg-transparent transition-colors duration-300"></div>
+                          <img src={course.img} alt={course.title} className="w-full h-full object-cover group-hover/mob:scale-110 transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-black/20 group-hover/mob:bg-transparent transition-colors duration-300"></div>
                         </div>
                         <div className="flex flex-col">
                           <span className="text-sm font-bold text-gray-300 group-hover/mob:text-amber-500 transition-colors">
@@ -333,24 +354,24 @@ export default function Header() {
             const isActive = pathname === item.href;
             return (
               <Link
-              key={item.name}
-              href={item.href}
-              className={`text-lg font-bold uppercase tracking-wide transition-colors duration-300 ${
-                isActive ? 'text-amber-500' : 'text-gray-300'
-              }`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {item.name}
-            </Link>
-          );
-        })}
-        <Link
-          href="/contact"
-          className="w-full py-4 rounded-xl text-center text-sm font-bold uppercase tracking-wider text-black bg-gradient-to-r from-amber-500 via-yellow-400 to-yellow-600 shadow-xl shadow-amber-500/20"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          Enroll Now
-        </Link>
+                key={item.name}
+                href={item.href}
+                className={`text-lg font-bold uppercase tracking-wide transition-colors duration-300 ${
+                  isActive ? 'text-amber-500' : 'text-gray-300'
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact"
+            className="w-full py-4 rounded-xl text-center text-sm font-bold uppercase tracking-wider text-black bg-gradient-to-r from-amber-500 via-yellow-400 to-yellow-600 shadow-xl shadow-amber-500/20"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Enroll Now
+          </Link>
         </div>
       </div>
     </header>
